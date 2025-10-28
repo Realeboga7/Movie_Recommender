@@ -1,0 +1,166 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {% if single %}{{ movie.title }} - MovieExplorer{% else %}Search Results - MovieExplorer{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if single %}
+    <!-- Single Movie Details -->
+    <div class="movie-details">
+        <div class="detail-header">
+            <button class="back-btn" onclick="history.back()">← Back</button>
+            <h2>{{ movie.title }}</h2>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-poster">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}" onerror="this.src='/static/placeholder.jpg'">
+            </div>
+            
+            <div class="detail-info">
+                <div class="detail-meta">
+                    <span class="rating">⭐ {{ movie.rating }}/10</span>
+                    <span class="runtime">{{ movie.runtime }} min</span>
+                    <span class="year">{{ movie.release_date }}</span>
+                </div>
+                
+                <div class="genres">
+                    {% for genre in movie.genres %}
+                    <span class="genre-tag">{{ genre }}</span>
+                    {% endfor %}
+                </div>
+                
+                <p class="overview">{{ movie.overview }}</p>
+                
+                <div class="action-buttons">
+                    {% if movie.trailer_key %}
+                    <button class="btn-trailer" onclick="openTrailer('{{ movie.trailer_key }}', '{{ movie.title }}')">
+                        🎬 Watch Trailer
+                    </button>
+                    {% endif %}
+                    <button class="btn-play">▶️ Play Movie</button>
+                    <button class="btn-download">⬇️ Download</button>
+                </div>
+
+                <!-- Streaming Providers -->
+                {% if movie.streaming_providers %}
+                <div class="streaming-section">
+                    <h3 class="streaming-title">Available On</h3>
+                    <div class="streaming-grid">
+                        {% for provider in movie.streaming_providers %}
+                        <a href="{{ provider.url }}" target="_blank" class="streaming-provider">
+                            <span class="provider-logo">
+                                {% if provider.name == "Netflix" %}🎬
+                                {% elif provider.name == "Amazon Prime" %}📦
+                                {% elif provider.name == "Disney+" %}🏰
+                                {% elif provider.name == "Hulu" %}📺
+                                {% else %}🎥{% endif %}
+                            </span>
+                            <span>{{ provider.name }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Cast Section -->
+                <div class="cast-section">
+                    <h3 class="cast-title">Cast</h3>
+                    <div class="cast-grid">
+                        {% for actor in movie.cast %}
+                        <div class="cast-member">
+                            <img src="{{ actor.profile }}" alt="{{ actor.name }}" class="cast-photo" onerror="this.src='/static/placeholder-person.jpg'">
+                            <div class="cast-info">
+                                <strong>{{ actor.name }}</strong>
+                                <span>{{ actor.character }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% else %}
+    <!-- Search Results -->
+    <div class="search-results">
+        <div class="search-results-header">
+            <h2>
+                Search Results for "{{ query }}"
+                {% if movies and movies[0].search_type %}
+                    <span class="search-type-badge">
+                        {% if movies[0].search_type == 'actor' %}Actor Results
+                        {% elif movies[0].search_type == 'year' %}Year: {{ movies[0].search_year }}
+                        {% elif movies[0].search_type == 'genre' %}Genre: {{ movies[0].genre_name }}
+                        {% else %}Movie Results{% endif %}
+                    </span>
+                {% endif %}
+            </h2>
+            <p class="results-count">{{ movies|length }} movies found</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons-container">
+            <button class="btn-back" onclick="history.back()">
+                ← Back to Home
+            </button>
+            <button class="btn-view-more" onclick="location.href='/'">
+                🔍 New Search
+            </button>
+        </div>
+        
+        {% if movies %}
+        <div class="movies-grid">
+            {% for movie in movies %}
+            <div class="movie-card" onclick="location.href='/movie/{{ movie.id }}'">
+                <div class="movie-poster">
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}" onerror="this.src='/static/placeholder.jpg'">
+                    <div class="movie-overlay">
+                        <div class="movie-actions">
+                            <button class="btn-action play-btn">▶️ Play</button>
+                            <button class="btn-action download-btn">⬇️ Download</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="movie-info">
+                    <h4 class="movie-title">{{ movie.title }}</h4>
+                    <div class="movie-meta">
+                        <span class="movie-rating">⭐ {{ movie.rating }}</span>
+                        <span class="movie-year">{{ movie.year }}</span>
+                    </div>
+                    <p class="movie-description">{{ movie.overview }}</p>
+                    {% if movie.cast %}
+                    <div class="movie-cast">
+                        <small>Starring: {{ movie.cast|join(', ') }}</small>
+                    </div>
+                    {% endif %}
+                    {% if movie.actor %}
+                    <div class="movie-search-info">
+                        <small>Featuring: {{ movie.actor }}</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- View More Button -->
+        <div class="action-buttons-container">
+            <button class="btn-view-more" onclick="alert('More movies loading...')">
+                📚 View More Results
+            </button>
+        </div>
+        {% else %}
+        <div class="no-results">
+            <h3>No movies found</h3>
+            <p>Try adjusting your search terms or browse by genre.</p>
+            <p><strong>Search tips:</strong> Try movie titles, actor names, years (2023), or genres (action, comedy)</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

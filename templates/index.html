@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h2>Discover Your Next Favorite Movie</h2>
+        <p>Explore thousands of movies, get personalized recommendations, and find hidden gems.</p>
+        
+        <div class="search-container">
+            <form method="POST" class="search-form">
+                <div class="search-input-group">
+                    <input type="text" name="query" class="search-input" placeholder="Search movies, actors, years, genres..." required>
+                    <button type="submit" class="search-btn">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search Examples -->
+        <div class="search-examples">
+            <div class="search-example" data-search="action movies 2023">
+                <h4>Action 2023</h4>
+                <p>Latest action movies from 2023</p>
+            </div>
+            <div class="search-example" data-search="Leonardo DiCaprio">
+                <h4>Actor Search</h4>
+                <p>Movies featuring specific actors</p>
+            </div>
+            <div class="search-example" data-search="comedy">
+                <h4>By Genre</h4>
+                <p>Browse movies by genre</p>
+            </div>
+            <div class="search-example" data-search="2020">
+                <h4>By Year</h4>
+                <p>Movies from specific years</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compact Trending Slideshow in Frame -->
+<section id="trending" class="trending-section">
+    <h2 class="section-title">🔥 Trending Now</h2>
+    <div class="slideshow-container">
+        <div class="slideshow">
+            {% for movie in trending %}
+            <div class="slide" onclick="location.href='/movie/{{ movie.id }}'">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}" class="slide-image" onerror="this.src='/static/placeholder.jpg'">
+                <div class="slide-content">
+                    <div class="slide-title">{{ movie.title }}</div>
+                    <div class="slide-meta">
+                        <span>⭐ {{ movie.rating }}</span>
+                        <span>{{ movie.year }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="slide-nav prev" onclick="moveSlide(-1)">❮</button>
+        <button class="slide-nav next" onclick="moveSlide(1)">❯</button>
+    </div>
+</section>
+
+<!-- Sliding Genre Sections -->
+<section id="genres" class="genres-section">
+    <h2 class="section-title">Browse by Genre</h2>
+    
+    {% for genre_name, movies in genre_sections.items() %}
+    <div class="genre-section">
+        <div class="genre-header">
+            <h3 class="genre-heading">{{ genre_name }}</h3>
+            <div class="genre-nav">
+                <button class="genre-nav-btn genre-prev">❮ Prev</button>
+                <button class="genre-nav-btn genre-next">Next ❯</button>
+            </div>
+        </div>
+        <div class="genre-slideshow-container">
+            <div class="genre-movies-grid">
+                {% for movie in movies %}
+                <div class="genre-movie-card" onclick="location.href='/movie/{{ movie.id }}'">
+                    <div class="genre-movie-poster">
+                        <img src="{{ movie.poster }}" alt="{{ movie.title }}" onerror="this.src='/static/placeholder.jpg'">
+                    </div>
+                    <div class="genre-movie-info">
+                        <div class="genre-movie-title">{{ movie.title }}</div>
+                        <div class="genre-movie-meta">
+                            <span>⭐ {{ movie.rating }}</span>
+                            <span>{{ movie.year }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

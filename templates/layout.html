@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Movie Explorer - Discover Your Next Favorite Film{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🎬 MovieExplorer</h1>
+            </div>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="#trending">Trending</a>
+                <a href="#genres">Genres</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Trailer Modal -->
+    <div id="trailerModal" class="trailer-modal">
+        <div class="trailer-modal-content">
+            <div class="trailer-modal-header">
+                <h3 id="trailerTitle">Movie Trailer</h3>
+                <button class="close-trailer" onclick="closeTrailer()">×</button>
+            </div>
+            <div class="trailer-video-container">
+                <iframe id="trailerVideo" width="100%" height="100%" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Compatible Devices</h3>
+                <div class="device-icons">
+                    <div class="device">
+                        <span class="icon">📺</span>
+                        <span>TV</span>
+                    </div>
+                    <div class="device">
+                        <span class="icon">💻</span>
+                        <span>Computer</span>
+                    </div>
+                    <div class="device">
+                        <span class="icon">📱</span>
+                        <span>Smartphone</span>
+                    </div>
+                    <div class="device">
+                        <span class="icon">📲</span>
+                        <span>Tablet</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Frequently Asked Questions</h3>
+                <div class="faq-section">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>What is Movie Explorer?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A modern web application to discover, explore, and get recommendations for movies across various genres. Search by movie titles, actors, years, or genres to find your next favorite film.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>How do I search for movies?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can search by:
+                            <br>• Movie titles (e.g., "Avengers")
+                            <br>• Actors (e.g., "Leonardo DiCaprio")
+                            <br>• Years (e.g., "2023" or "movies from 2020")
+                            <br>• Genres (e.g., "action movies")
+                            <br>• Combinations (e.g., "comedy movies 2022")</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Which streaming services are supported?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Movie Explorer shows availability on popular streaming platforms including Netflix, Amazon Prime, Disney+, Hulu, Peacock, and Paramount+. Click on any provider to be redirected to their platform.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Can I watch trailers on the website?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! All movie trailers play directly within the website using our embedded player. You don't get redirected to YouTube - the trailer plays right here on Movie Explorer.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Which devices are supported?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Movie Explorer works on all modern devices including smart TVs, computers, tablets, and smartphones. The website is fully responsive and optimized for all screen sizes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Me</h3>
+                <div class="social-links">
+                    <a href="https://github.com/RealebogaM" target="_blank" class="social-link">
+                        <span class="icon">💻</span> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/realeboga-moshotetsi" target="_blank" class="social-link">
+                        <span class="icon">💼</span> LinkedIn
+                    </a>
+                    <a href="https://twitter.com/RealebogaM" target="_blank" class="social-link">
+                        <span class="icon">🐦</span> Twitter
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MovieExplorer. All movie data provided by TMDB.</p>
+            <p class="footer-credit">Developed by Realeboga Moshotetsi - ML Practical</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
